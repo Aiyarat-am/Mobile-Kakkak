@@ -1,156 +1,150 @@
 import 'package:flutter/material.dart';
+import '../constant/my_constant.dart';
+import '../widgets/custom_bottom_nav_bar.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
+      backgroundColor: Colors.transparent,
+      body: Container(
+        decoration: const BoxDecoration(gradient: blueGradient),
+        child: SafeArea(
+          child: Column(
+            children: [
+              const SizedBox(height: 24),
 
-            /// Profile Image
-            const CircleAvatar(
-              radius: 48,
-              backgroundImage: NetworkImage(
-                'https://m.media-amazon.com/images/I/81t4Vd1J56L._SY466_.jpg',
+              /// Profile Image
+              Stack(
+                children: [
+                  const CircleAvatar(
+                    radius: 50,
+                    backgroundImage: NetworkImage(
+                      'https://m.media-amazon.com/images/I/81t4Vd1J56L._SY466_.jpg',
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 0,
+                    right: 0,
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: primaryColor,
+                      child: const Icon(
+                        Icons.edit,
+                        size: 14,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              Text(
+                'Chelsea AMT',
+                style: headerStyle.copyWith(fontSize: 20, color: Colors.white),
+              ),
+
+              const SizedBox(height: 6),
+
+            /// Email
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              decoration: BoxDecoration(
+                color: secondaryColor,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.black12),
+              ),
+              child: Text(
+                's6603051624113@kmutnb.ac.th',
+                style: bodyStyle.copyWith(color: Colors.black54),
               ),
             ),
 
-            const SizedBox(height: 12),
-            const Text(
-              'Aiyarat AMT',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 4),
-            const Text(
-              's6603051624113@kmutnb.ac.th',
-              style: TextStyle(color: Colors.grey),
-            ),
+            const SizedBox(height: 28),
 
-            const SizedBox(height: 14),
-
-            /// Edit Profile Button
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Colors.black),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+            /// Menu Card
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: secondaryColor,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
+                  ),
+                ],
               ),
-              onPressed: () {},
-              child: const Text(
-                'Edit Profile',
-                style: TextStyle(color: Colors.black),
+              child: Column(
+                children: [
+                  _menuItem(Icons.person_outline, 'Edit Profile'),
+                  _menuItem(Icons.lock_outline, 'Add Pin'),
+                  _menuItem(Icons.settings_outlined, 'Settings'),
+                  _menuItem(Icons.group_outlined, 'Invite a friend'),
+                ],
               ),
             ),
 
-            const SizedBox(height: 30),
-
-            /// ===== Section 1 =====
-            _menuItem(Icons.settings, 'Settings'),
-            _menuItem(Icons.shopping_bag, 'My Orders'),
-
-            _divider(),
-
-            /// ===== Section 2 =====
-            _menuItem(Icons.location_on, 'Address'),
-            _menuItem(Icons.lock, 'Change Password'),
-
-            _divider(),
-
-            /// ===== Section 3 =====
-            _menuItem(Icons.help_outline, 'Help & Support'),
-
-            _divider(),
+            const Spacer(),
 
             /// Logout
-            _menuItem(
-              Icons.logout,
-              'Log out',
-              iconColor: Colors.red,
-              textColor: Colors.red,
-              showArrow: false,
+            Padding(
+              padding: const EdgeInsets.only(bottom: 20),
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                ),
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, '/signin');
+                },
+                icon: const Icon(Icons.logout, color: Colors.white),
+                label: const Text(
+                  'Logout',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             ),
           ],
+        ),
         ),
       ),
 
       /// Bottom Navigation
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: CustomBottomNavBar(
         currentIndex: 3,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: ''),
-        ],
+        onTap: (_) {},
       ),
     );
   }
 
-  /// Menu Item (จัดให้อยู่ตรงกลาง)
-  Widget _menuItem(
-    IconData icon,
-    String title, {
-    Color iconColor = Colors.black,
-    Color textColor = Colors.black,
-    bool showArrow = true,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: SizedBox(
-        height: 50,
-        child: Stack(
-          children: [
-            /// Center content
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, color: iconColor, size: 22),
-                const SizedBox(width: 12),
-                Text(
-                  title,
-                  style: TextStyle(fontSize: 16, color: textColor),
-                ),
-              ],
-            ),
-
-            /// Arrow on the right
-            if (showArrow)
-              const Positioned(
-                right: 0,
-                top: 0,
-                bottom: 0,
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  size: 16,
-                  color: Colors.grey,
-                ),
-              ),
-          ],
-        ),
+  Widget _menuItem(IconData icon, String title) {
+    return ListTile(
+      leading: Icon(icon, color: primaryColor),
+      title: Text(title, style: bodyStyle),
+      trailing: const Icon(
+        Icons.arrow_forward_ios,
+        size: 16,
+        color: Colors.black38,
       ),
-    );
-  }
-
-  /// Divider บาง ๆ
-  Widget _divider() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: Divider(
-        thickness: 0.6,
-        color: Colors.grey.shade300,
-      ),
+      onTap: () {},
     );
   }
 }
