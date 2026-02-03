@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'home_screen.dart';
 import '../constant/my_constant.dart';
 
 class IntroScreen extends StatelessWidget {
@@ -23,7 +22,7 @@ class IntroScreen extends StatelessWidget {
           Image.asset(
             imagePath,
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => const Center(
+            errorBuilder: (context, error, stackTrace) => const Center(
               child: Icon(Icons.broken_image, color: Colors.white, size: 60),
             ),
           ),
@@ -35,8 +34,8 @@ class IntroScreen extends StatelessWidget {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  Colors.black.withOpacity(0.95),
-                  Colors.black.withOpacity(0.6),
+                  Colors.black.withAlpha((0.95 * 255).round()),
+                  Colors.black.withAlpha((0.6 * 255).round()),
                   Colors.transparent,
                 ],
               ),
@@ -55,10 +54,10 @@ class IntroScreen extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withAlpha((0.1 * 255).round()),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withAlpha((0.2 * 255).round()),
                     ),
                   ),
                   child: Column(
@@ -103,9 +102,7 @@ class IntroScreen extends StatelessWidget {
 
     if (!context.mounted) return;
 
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const HomeScreen()),
-    );
+    Navigator.pushReplacementNamed(context, '/signin');
   }
 
   @override
@@ -184,7 +181,7 @@ class IntroScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withAlpha((0.4 * 255).round()),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),

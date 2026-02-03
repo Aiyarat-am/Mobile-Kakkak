@@ -10,120 +10,138 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  bool pushNotifications = true;
+  bool faceId = true;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
+        constraints: const BoxConstraints.expand(),
         decoration: const BoxDecoration(gradient: blueGradient),
         child: SafeArea(
-          child: Column(
-            children: [
-              const SizedBox(height: 24),
-
-              /// Profile Image
-              Stack(
-                children: [
-                  const CircleAvatar(
-                    radius: 50,
-                    backgroundImage: NetworkImage(
-                      'https://m.media-amazon.com/images/I/81t4Vd1J56L._SY466_.jpg',
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: CircleAvatar(
-                      radius: 14,
-                      backgroundColor: primaryColor,
-                      child: const Icon(
-                        Icons.edit,
-                        size: 14,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 12),
-
-              Text(
-                'Chelsea AMT',
-                style: headerStyle.copyWith(fontSize: 20, color: Colors.white),
-              ),
-
-              const SizedBox(height: 6),
-
-            /// Email
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(
-                color: secondaryColor,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.black12),
-              ),
-              child: Text(
-                's6603051624113@kmutnb.ac.th',
-                style: bodyStyle.copyWith(color: Colors.black54),
-              ),
-            ),
-
-            const SizedBox(height: 28),
-
-            /// Menu Card
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                color: secondaryColor,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 10,
-                    offset: Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  _menuItem(Icons.person_outline, 'Edit Profile'),
-                  _menuItem(Icons.lock_outline, 'Add Pin'),
-                  _menuItem(Icons.settings_outlined, 'Settings'),
-                  _menuItem(Icons.group_outlined, 'Invite a friend'),
-                ],
-              ),
-            ),
-
-            const Spacer(),
-
-            /// Logout
-            Padding(
-              padding: const EdgeInsets.only(bottom: 20),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-                ),
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/signin');
-                },
-                icon: const Icon(Icons.logout, color: Colors.white),
-                label: const Text(
-                  'Logout',
-                  style: TextStyle(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
+            child: Column(
+              children: [
+                // Top profile card
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+                  decoration: BoxDecoration(
                     color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: const [
+                      BoxShadow(color: Colors.black12, blurRadius: 10, offset: Offset(0, 4)),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      CircleAvatar(
+                        radius: 44,
+                        backgroundColor: Colors.green[100],
+                        child: const CircleAvatar(
+                          radius: 40,
+                          backgroundImage: NetworkImage('https://m.media-amazon.com/images/I/81NWe+A0VBL._AC_UL320_.jpg'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text('CatCat', style: headerStyle.copyWith(fontSize: 20, color: Colors.black)),
+                      const SizedBox(height: 6),
+                      Text('s6603051624113@kmutnb.ac.th', style: subBodyStyle.copyWith(color: Colors.black54)),
+                      const SizedBox(height: 12),
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                        ),
+                        child: const Text('Edit profile', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                      ),
+                    ],
                   ),
                 ),
-              ),
+
+                const SizedBox(height: 18),
+
+                // Inventories block
+                Align(alignment: Alignment.centerLeft, child: Text('Inventories', style: subBodyStyle.copyWith(color: Colors.white70))),
+                const SizedBox(height: 8),
+                Container(
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: CircleAvatar(backgroundColor: Colors.grey[100], child: Icon(Icons.store, color: primaryColor)),
+                        title: Text('My stores', style: menuStyle),
+                        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: const BoxDecoration(color: Colors.green, shape: BoxShape.circle),
+                            child: const Text('2', style: TextStyle(color: Colors.white, fontSize: 12)),
+                          ),
+                          const SizedBox(width: 8),
+                          const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.black38),
+                        ]),
+                        onTap: () {},
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: CircleAvatar(backgroundColor: Colors.grey[100], child: Icon(Icons.support_agent, color: primaryColor)),
+                        title: Text('Support', style: menuStyle),
+                        trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.black38),
+                        onTap: () {},
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                // Preferences block
+                Align(alignment: Alignment.centerLeft, child: Text('Preferences', style: subBodyStyle.copyWith(color: Colors.white70))),
+                const SizedBox(height: 8),
+                Container(
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                  child: Column(
+                    children: [
+                      SwitchListTile.adaptive(
+                        title: Text('Push notifications', style: menuStyle),
+                        secondary: const Icon(Icons.notifications_outlined, color: Colors.black54),
+                        value: pushNotifications,
+                        onChanged: (v) => setState(() => pushNotifications = v),
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile.adaptive(
+                        title: Text('Face ID', style: menuStyle),
+                        secondary: const Icon(Icons.face, color: Colors.black54),
+                        value: faceId,
+                        onChanged: (v) => setState(() => faceId = v),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(Icons.pin, color: Colors.black54),
+                        title: Text('PIN Code', style: menuStyle),
+                        trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.black38),
+                        onTap: () {},
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(Icons.logout, color: Colors.red),
+                        title: Text('Logout', style: dangerStyle),
+                        onTap: () {
+                          Navigator.pushReplacementNamed(context, '/signin');
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+              ],
             ),
-          ],
-        ),
+          ),
         ),
       ),
 
@@ -132,19 +150,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         currentIndex: 3,
         onTap: (_) {},
       ),
-    );
-  }
-
-  Widget _menuItem(IconData icon, String title) {
-    return ListTile(
-      leading: Icon(icon, color: primaryColor),
-      title: Text(title, style: bodyStyle),
-      trailing: const Icon(
-        Icons.arrow_forward_ios,
-        size: 16,
-        color: Colors.black38,
-      ),
-      onTap: () {},
     );
   }
 }

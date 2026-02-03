@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import '../constant/my_constant.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -11,6 +12,72 @@ class SignUpScreen extends StatefulWidget {
 
 class _SignUpScreenState extends State<SignUpScreen> {
   bool hidePassword = true;
+
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmController = TextEditingController();
+
+  bool _isLoading = false;
+
+  void signUp() async {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final confirm = _confirmController.text;
+
+    if (name.isEmpty || email.isEmpty || password.isEmpty || confirm.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fill all fields')),
+      );
+      return;
+    }
+
+    if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(email)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter a valid email')),
+      );
+      return;
+    }
+
+    if (password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Password must be at least 6 characters')),
+      );
+      return;
+    }
+
+    if (password != confirm) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Passwords do not match')),
+      );
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      if (credential.user != null) {
+        await credential.user!.updateDisplayName(name);
+        await credential.user!.reload();
+      }
+
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, '/home');
+    } on FirebaseAuthException catch (e) {
+      final message = e.message ?? 'Registration failed';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('An error occurred')));
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +105,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.95),
+                      color: Colors.white.withAlpha((0.95 * 255).round()),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Column(
@@ -74,13 +141,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                   const SizedBox(height: 24),
 
-                  _inputField(Icons.person_outline, 'Enter your name'),
+                  _inputField(Icons.person_outline, 'Enter your name', controller: _nameController),
                   const SizedBox(height: 16),
-                  _inputField(Icons.email_outlined, 'Enter your email'),
+                  _inputField(Icons.email_outlined, 'Enter your email', controller: _emailController),
                   const SizedBox(height: 16),
-                  _inputField(Icons.lock_outlined, 'Enter your password', isPassword: true),
+                  _inputField(Icons.lock_outlined, 'Enter your password', controller: _passwordController, isPassword: true),
                   const SizedBox(height: 16),
-                  _inputField(Icons.lock_outlined, 'Confirm password', isPassword: true),
+                  _inputField(Icons.lock_outlined, 'Confirm password', controller: _confirmController, isPassword: true),
 
                   const SizedBox(height: 24),
 
@@ -88,20 +155,29 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     width: double.infinity,
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: _isLoading ? null : () { signUp(); },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(25),
                         ),
                       ),
-                      child: const Text(
-                        'Sign up',
-                        style: TextStyle(
-                          color: Color(0xFF4A90E2),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Color(0xFF4A90E2),
+                              ),
+                            )
+                          : const Text(
+                              'Sign up',
+                              style: TextStyle(
+                                color: Color(0xFF4A90E2),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ),
 
@@ -154,12 +230,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
+
   Widget _inputField(
     IconData icon,
     String hint, {
+    required TextEditingController controller,
     bool isPassword = false,
   }) {
     return TextField(
+      controller: controller,
       obscureText: isPassword ? hidePassword : false,
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
@@ -178,38 +265,40 @@ class _SignUpScreenState extends State<SignUpScreen> {
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.white38),
         filled: true,
-        fillColor: Colors.white.withOpacity(0.1),
+        fillColor: const Color(0xFF2A2A2A),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: Colors.white24),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: Colors.white24),
+          borderSide: BorderSide.none,
         ),
       ),
     );
   }
 
   Widget _socialButton(String text) {
+    final bool isGoogle = text == 'Google';
+    final Color background = isGoogle ? Colors.white : const Color(0xFF1877F2);
+    final Color iconColor = isGoogle ? Colors.black87 : Colors.white;
+    final Color textColor = isGoogle ? Colors.black87 : Colors.white;
+
     return SizedBox(
       width: double.infinity,
       height: 48,
-      child: OutlinedButton.icon(
+      child: ElevatedButton.icon(
         onPressed: () {},
-        style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: Colors.white24),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: background,
+          elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(25),
           ),
         ),
         icon: Icon(
-          text == 'Google' ? Icons.account_circle : Icons.facebook,
-          color: Colors.white,
+          isGoogle ? Icons.account_circle : Icons.facebook,
+          color: iconColor,
         ),
         label: Text(
           text,
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: textColor),
         ),
       ),
     );

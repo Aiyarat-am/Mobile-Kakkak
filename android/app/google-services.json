@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "393763327165",
+    "project_id": "flutterapp-e0825",
+    "storage_bucket": "flutterapp-e0825.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:393763327165:android:8065e1f7304eb217b27bd4",
+        "android_client_info": {
+          "package_name": "com.example.mobile_kakkak"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbnDSeSy2gvv3m_MVQWrfxfS8xK8mE3Zo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
