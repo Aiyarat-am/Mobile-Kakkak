@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../screens/profile_screen.dart';
+import '../screens/product_screen.dart';
+import '../screens/sell_cat_screen.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -18,10 +20,24 @@ class CustomBottomNavBar extends StatelessWidget {
       onTap: (index) {
         onTap(index);
 
+        if (index == currentIndex) return;
+
         // Navigation logic
         if (index == 0) {
-          // Home
-          Navigator.of(context).popUntil((route) => route.isFirst);
+          // Home - stay on home screen, don't pop
+          if (ModalRoute.of(context)?.settings.name != '/home') {
+            Navigator.of(context).pushReplacementNamed('/home');
+          }
+        } else if (index == 1) {
+          // Sell cat
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const SellCatScreen()),
+          );
+        } else if (index == 2) {
+          // Product
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const ProductScreen()),
+          );
         } else if (index == 3) {
           // Profile
           Navigator.of(context).push(
@@ -37,7 +53,7 @@ class CustomBottomNavBar extends StatelessWidget {
       showUnselectedLabels: false,
       items: const [
         BottomNavigationBarItem(icon: Icon(Icons.home_filled), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: 'Favorite'),
+        BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: 'Sell'),
         BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Menu'),
         BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
       ],

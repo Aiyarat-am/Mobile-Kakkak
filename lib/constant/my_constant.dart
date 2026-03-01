@@ -12,15 +12,28 @@ Color primaryColor = const Color(0xFF5A3E2B);
 Color secondaryColor = const Color(0xFFFFFFFF);
 
 /// พื้นหลัง (น้ำตาลอ่อน นุ่ม)
-Color backgroundColor = const Color(0xFFF3E9E1);
+Color backgroundColor = const Color(0xFFF7F7F7);
+
+/// พื้นหลังหลักของแอป (ให้โทนเดียวกับหน้า Home)
+const Color appBackgroundColor = Color(0xFFF7F7F7);
 
 /// พื้นหลัง Gradient - สีฟ้าแบบไล่เฉด (อ่อนกว่า)
 const LinearGradient blueGradient = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
   colors: [
-    Color(0xFFADD8E6),  // ฟ้าอ่อนสว่าง
-    Color(0xFF6BA3D0),  // ฟ้าอ่อนเข้ม
+    Color(0xFF4E7EA2),
+    Color(0xFF2C5364),
+  ],
+);
+
+/// พื้นหลัง Gradient - โทนเข้มของหน้า Home (ใช้เป็นพื้นหลังหลักของแอป)
+const LinearGradient darkGradient = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [
+    Color(0xFFF7F7F7),
+    Color(0xFFEAF0F4),
   ],
 );
 

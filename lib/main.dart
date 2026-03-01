@@ -8,6 +8,8 @@ import 'screens/home_screen.dart';
 import 'screens/intro_screen.dart';
 import 'screens/sign_in_screen.dart';
 import 'screens/sign_up_screen.dart';
+import 'screens/welcome_screen.dart';
+import 'constant/my_constant.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,14 +49,30 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Catcat App',
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: appBackgroundColor,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF6BA3D0),
+          brightness: Brightness.light,
+          surface: appBackgroundColor,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: appBackgroundColor,
+          surfaceTintColor: Colors.transparent,
+          foregroundColor: Color(0xFF2C5364),
+          elevation: 0,
+        ),
+      ),
 
       // 👇 กำหนดหน้าเริ่มต้น
       home: _hasSeenIntro
-          ? const SignInScreen()
+          ? const WelcomeScreen()
           : const IntroScreen(),
 
       // 👇 routes สำหรับ navigation
       routes: {
+        '/welcome': (context) => const WelcomeScreen(),
         '/signin': (context) => const SignInScreen(),
         '/signup': (context) => const SignUpScreen(),
         '/home': (context) => const HomeScreen(),

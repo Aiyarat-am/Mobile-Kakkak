@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Abyssinian",
+    "description": "Agile and curious, known for a ticked coat and affectionate nature.",
+    "price": 420,
+    "category": "Ethiopia",
+    "image": "https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "Ethiopia",
+    "temperament": "Active, Energetic, Independent, Intelligent, Gentle",
+    "lifeSpan": "9-15",
+    "referenceImageId": ""
+  },
+  {
+    "id": 2,
+    "title": "Bengal",
+    "description": "Athletic cat with a bold spotted coat and high energy.",
+    "price": 580,
+    "category": "United States",
+    "image": "https://images.pexels.com/photos/1440870/pexels-photo-1440870.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "United States",
+    "temperament": "Alert, Agile, Energetic, Demanding, Intelligent",
+    "lifeSpan": "12-16",
+    "referenceImageId": ""
+  },
+  {
+    "id": 3,
+    "title": "British Shorthair",
+    "description": "Calm and easygoing with a plush coat and round face.",
+    "price": 520,
+    "category": "United Kingdom",
+    "image": "https://images.pexels.com/photos/1643457/pexels-photo-1643457.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "United Kingdom",
+    "temperament": "Affectionate, Easygoing, Gentle, Loyal, Patient",
+    "lifeSpan": "12-17",
+    "referenceImageId": ""
+  },
+  {
+    "id": 4,
+    "title": "Maine Coon",
+    "description": "Large, friendly cat with tufted ears and playful charm.",
+    "price": 610,
+    "category": "United States",
+    "image": "https://images.pexels.com/photos/2668305/pexels-photo-2668305.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "United States",
+    "temperament": "Gentle, Intelligent, Independent, Friendly",
+    "lifeSpan": "10-14",
+    "referenceImageId": ""
+  },
+  {
+    "id": 5,
+    "title": "Persian",
+    "description": "Quiet and sweet with a long coat and calm personality.",
+    "price": 560,
+    "category": "Iran",
+    "image": "https://images.pexels.com/photos/2317904/pexels-photo-2317904.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "Iran",
+    "temperament": "Affectionate, Loyal, Quiet, Sweet",
+    "lifeSpan": "12-17",
+    "referenceImageId": ""
+  },
+  {
+    "id": 6,
+    "title": "Ragdoll",
+    "description": "Relaxed and loving, famous for going limp when held.",
+    "price": 590,
+    "category": "United States",
+    "image": "https://images.pexels.com/photos/1274115/pexels-photo-1274115.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "United States",
+    "temperament": "Affectionate, Gentle, Quiet, Easygoing",
+    "lifeSpan": "12-17",
+    "referenceImageId": ""
+  },
+  {
+    "id": 7,
+    "title": "Russian Blue",
+    "description": "Elegant blue-gray coat with a reserved, loyal demeanor.",
+    "price": 540,
+    "category": "Russia",
+    "image": "https://images.pexels.com/photos/1276554/pexels-photo-1276554.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "Russia",
+    "temperament": "Reserved, Intelligent, Gentle, Quiet",
+    "lifeSpan": "12-16",
+    "referenceImageId": ""
+  },
+  {
+    "id": 8,
+    "title": "Scottish Fold",
+    "description": "Known for folded ears and a friendly, calm temperament.",
+    "price": 500,
+    "category": "United Kingdom",
+    "image": "https://images.pexels.com/photos/2317904/pexels-photo-2317904.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "United Kingdom",
+    "temperament": "Affectionate, Calm, Sweet, Adaptable",
+    "lifeSpan": "11-15",
+    "referenceImageId": ""
+  },
+  {
+    "id": 9,
+    "title": "Siamese",
+    "description": "Vocal and social with a sleek body and blue eyes.",
+    "price": 470,
+    "category": "Thailand",
+    "image": "https://images.pexels.com/photos/2964434/pexels-photo-2964434.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "Thailand",
+    "temperament": "Social, Intelligent, Playful, Affectionate",
+    "lifeSpan": "11-15",
+    "referenceImageId": ""
+  },
+  {
+    "id": 10,
+    "title": "Sphynx",
+    "description": "Hairless and warm to the touch with an outgoing personality.",
+    "price": 620,
+    "category": "Canada",
+    "image": "https://images.pexels.com/photos/1819234/pexels-photo-1819234.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "origin": "Canada",
+    "temperament": "Affectionate, Curious, Energetic, Friendly",
+    "lifeSpan": "8-14",
+    "referenceImageId": ""
+  }
+]
